@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <title>THE SAVAGE — Streetwear</title>
+  <meta name="description" content="THE SAVAGE — Boutique streetwear monochrome. Paiement à la livraison en Algérie.">
+  <link rel="icon" type="image/png" href="The-s%20img.PNG">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="store-shell">
+    <!-- En-tête minimaliste avec logo SAVAGE centré -->
+    <header class="site-header">
+      <div class="container header-grid">
+        <div class="header-meta">Brand Streetwear</div>
+
+        <a href="index.html" class="brand-link" aria-label="THE SAVAGE Accueil">
+          <img
+            src="The-s%20img.PNG"
+            alt="SAVAGE"
+            class="brand-logo"
+            onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+          >
+          <span class="brand-logo-fallback hidden">SAVAGE</span>
+          <span class="brand-sub">Streetwear • Origin</span>
+        </a>
+
+        <div class="header-actions">
+          <button type="button" class="ghost-btn" id="btn-open-account" aria-label="Compte client">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path>
+            </svg>
+            <span class="hide-xs" id="account-label">Compte</span>
+          </button>
+
+          <button type="button" class="ghost-btn" id="btn-open-cart" aria-label="Ouvrir le panier">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 8h12l-1 12H7L6 8Z"></path>
+              <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            </svg>
+            <span class="hide-xs">Panier</span>
+            <span class="cart-badge" id="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-subline">Brand Streetwear • Algérie</div>
+    </header>
+
+    <!-- Portant interactif 3D -->
+    <main class="rack-section">
+      <div class="rack-filters hidden" id="category-filters" role="tablist" aria-label="Catégories"></div>
+
+      <div class="rack-wrap">
+        <div class="rack-mobile-caption" id="mobile-caption">
+          <span class="hanger-name" id="mobile-name">—</span>
+          <span class="hanger-price mono" id="mobile-price">—</span>
+        </div>
+
+        <div class="rack-rail" aria-hidden="true">
+          <div class="rack-cap left"></div>
+          <div class="rack-cap right"></div>
+        </div>
+
+        <div class="rack-stage" id="rack-stage">
+          <div class="rack-track" id="rack-track"></div>
+        </div>
+
+        <div class="rack-empty hidden" id="rack-empty">
+          <p id="rack-empty-text">Chargement de la collection...</p>
+        </div>
+      </div>
+
+      <div class="rack-controls" id="rack-controls">
+        <button type="button" class="round-arrow" id="rack-prev" aria-label="Article précédent">&#8249;</button>
+        <div class="rack-counter-wrap">
+          <span class="rack-counter mono" id="rack-counter">00 / 00</span>
+          <span class="rack-hint" id="rack-hint">Glisser ou toucher</span>
+        </div>
+        <button type="button" class="round-arrow" id="rack-next" aria-label="Article suivant">&#8250;</button>
+      </div>
+
+      <div class="rack-cta-wrap">
+        <button type="button" class="pill-btn" id="btn-availability">Voir la disponibilité</button>
+      </div>
+    </main>
+
+    <!-- Pied de page monochrome + bandeau défilant -->
+    <footer class="site-footer">
+      <div class="contact-strip">
+        <div class="contact-col">
+          <span class="contact-label">Livraison</span>
+          <span class="contact-value">Paiement à la livraison</span>
+          <span class="contact-sub">Akbou, Béjaïa • Algérie</span>
+        </div>
+
+        <div class="contact-col center">
+          <span class="contact-label">Email</span>
+          <a href="mailto:thesavageoriginbrand@gmail.com" class="contact-value">thesavageoriginbrand@gmail.com</a>
+          <span class="contact-sub">Support &amp; commandes</span>
+        </div>
+
+        <div class="contact-col right">
+          <span class="contact-label">Instagram</span>
+          <a href="https://instagram.com/thesavage.origin" target="_blank" rel="noopener noreferrer" class="contact-value">@thesavage.origin</a>
+          <span class="contact-sub">Suivre les drops</span>
+        </div>
+      </div>
+
+      <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Street Wear</span><span class="marquee-dot">•</span>
+          <span>The Savage</span><span class="marquee-dot">•</span>
+          <span>Born To Dominate</span><span class="marquee-dot">•</span>
+          <span>Paiement à la livraison</span><span class="marquee-dot">•</span>
+          <span>Street Wear</span><span class="marquee-dot">•</span>
+          <span>The Savage</span><span class="marquee-dot">•</span>
+          <span>Born To Dominate</span><span class="marquee-dot">•</span>
+          <span>Paiement à la livraison</span><span class="marquee-dot">•</span>
+          <span>Street Wear</span><span class="marquee-dot">•</span>
+          <span>The Savage</span><span class="marquee-dot">•</span>
+          <span>Born To Dominate</span><span class="marquee-dot">•</span>
+          <span>Paiement à la livraison</span><span class="marquee-dot">•</span>
+          <span>Street Wear</span><span class="marquee-dot">•</span>
+          <span>The Savage</span><span class="marquee-dot">•</span>
+          <span>Born To Dominate</span><span class="marquee-dot">•</span>
+          <span>Paiement à la livraison</span><span class="marquee-dot">•</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fenêtre plein écran floutée (fiche vêtement) -->
+  <div class="lightbox hidden" id="product-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <button type="button" class="lightbox-close" id="btn-close-lightbox">Close</button>
+
+    <div class="lightbox-stage">
+      <button type="button" class="round-arrow" id="lb-prev" aria-label="Produit précédent">&#8249;</button>
+
+      <div class="lightbox-media-wrap">
+        <div class="lightbox-img-box" id="lb-img-box">
+          <img id="lb-img" src="" alt="">
+        </div>
+        <div class="lightbox-thumbs" id="lb-thumbs"></div>
+      </div>
+
+      <button type="button" class="round-arrow" id="lb-next" aria-label="Produit suivant">&#8250;</button>
+    </div>
+
+    <div class="lightbox-info">
+      <div class="lightbox-counter mono" id="lb-counter">01 / 01</div>
+      <h2 class="lightbox-title" id="lb-title">—</h2>
+      <div class="lightbox-price mono">
+        <span id="lb-price">0 DZD</span>
+        <span class="price-old hidden" id="lb-price-old"></span>
+      </div>
+      <p class="lightbox-desc hidden" id="lb-desc"></p>
+
+      <div class="lightbox-selectors">
+        <div class="hidden" id="lb-colors-wrap">
+          <span class="option-label">Couleur</span>
+          <div class="option-row" id="lb-colors"></div>
+        </div>
+        <div class="hidden" id="lb-sizes-wrap">
+          <span class="option-label">Taille</span>
+          <div class="option-row" id="lb-sizes"></div>
+        </div>
+        <div class="small muted" id="lb-stock-note"></div>
+      </div>
+
+      <div class="lightbox-actions">
+        <button type="button" class="pill-btn" id="btn-lb-add">Ajouter au panier</button>
+        <button type="button" class="pill-btn primary" id="btn-lb-buy">Commander</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiroir Panier -->
+  <div class="drawer-wrap hidden" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Panier">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Panier</h3>
+        <button type="button" class="close-btn" id="btn-close-cart" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="drawer-body" id="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="summary-row">
+          <span>Sous-total</span>
+          <span class="mono" id="cart-subtotal">0 DZD</span>
+        </div>
+        <div class="summary-row">
+          <span>Livraison</span>
+          <span class="mono" id="cart-shipping">Selon wilaya</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total estimé</span>
+          <span class="mono" id="cart-total">0 DZD</span>
+        </div>
+        <button type="button" class="btn btn-light btn-full" id="btn-open-checkout" style="margin-top:14px;">
+          Passer la commande (COD)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Commande (Paiement à la livraison) -->
+  <div class="overlay hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="checkout-title">Finaliser la commande</h3>
+        <button type="button" class="close-btn" id="btn-close-checkout" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkout-form" class="form-grid">
+          <div id="checkout-items-summary" class="small muted"></div>
+
+          <div class="field">
+            <label for="co-name">Nom complet *</label>
+            <input type="text" id="co-name" required autocomplete="name">
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="co-phone">Téléphone *</label>
+              <input type="tel" id="co-phone" required autocomplete="tel" placeholder="05 / 06 / 07 ...">
+            </div>
+            <div class="field">
+              <label for="co-email">Email *</label>
+              <input type="email" id="co-email" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="co-wilaya">Wilaya *</label>
+              <select id="co-wilaya" required></select>
+            </div>
+            <div class="field">
+              <label for="co-commune">Commune</label>
+              <input type="text" id="co-commune">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="co-delivery">Mode de livraison *</label>
+            <select id="co-delivery" required>
+              <option value="home">À domicile</option>
+              <option value="office">Stop Desk (bureau de livraison)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="co-address">Adresse complète</label>
+            <input type="text" id="co-address" autocomplete="street-address">
+          </div>
+
+          <div class="field">
+            <label for="co-notes">Note (facultatif)</label>
+            <textarea id="co-notes" placeholder="Créneau préféré ou précision..."></textarea>
+          </div>
+
+          <div class="summary-row summary-total">
+            <span>Total (Paiement à la livraison)</span>
+            <span class="mono" id="co-total">0 DZD</span>
+          </div>
+
+          <div id="checkout-msg" class="msg hidden"></div>
+
+          <button type="submit" class="btn btn-light btn-full" id="btn-submit-order">
+            Confirmer la commande
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Espace Client -->
+  <div class="overlay hidden" id="account-modal" role="dialog" aria-modal="true" aria-label="Espace client">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Espace client</h3>
+        <button type="button" class="close-btn" id="btn-close-account" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Connexion / Inscription -->
+        <div id="auth-section">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-login">Connexion</button>
+            <button type="button" class="tab-btn" id="tab-signup">Créer un compte</button>
+          </div>
+
+          <form id="login-form" class="form-grid">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="login-password">Mot de passe</label>
+              <input type="password" id="login-password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-light btn-full">Se connecter</button>
+          </form>
+
+          <form id="signup-form" class="form-grid hidden">
+            <div class="field">
+              <label for="signup-name">Nom complet</label>
+              <input type="text" id="signup-name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="signup-password">Mot de passe (6 car. min.)</label>
+              <input type="password" id="signup-password" required minlength="6" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-light btn-full">Créer mon compte</button>
+          </form>
+
+          <div id="auth-msg" class="msg hidden" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Profil connecté -->
+        <div id="profile-section" class="hidden">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-profile">Profil</button>
+            <button type="button" class="tab-btn" id="tab-orders">Mes commandes</button>
+          </div>
+
+          <div id="profile-panel">
+            <form id="profile-form" class="form-grid">
+              <div class="field">
+                <label for="prof-name">Nom complet</label>
+                <input type="text" id="prof-name">
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="prof-phone">Téléphone</label>
+                  <input type="tel" id="prof-phone">
+                </div>
+                <div class="field">
+                  <label for="prof-wilaya">Wilaya</label>
+                  <input type="text" id="prof-wilaya">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="prof-commune">Commune</label>
+                  <input type="text" id="prof-commune">
+                </div>
+                <div class="field">
+                  <label for="prof-address">Adresse</label>
+                  <input type="text" id="prof-address">
+                </div>
+              </div>
+              <div id="profile-msg" class="msg hidden"></div>
+              <button type="submit" class="btn btn-light btn-full">Enregistrer le profil</button>
+            </form>
+          </div>
+
+          <div id="orders-panel" class="hidden">
+            <div id="orders-list"></div>
+          </div>
+
+          <div class="hidden" id="admin-link-wrap" style="margin-top:16px;">
+            <a href="admin.html" class="btn btn-outline btn-full">Ouvrir l’espace Admin</a>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-full" id="btn-logout" style="margin-top:12px;">
+            Se déconnecter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification flottante -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
