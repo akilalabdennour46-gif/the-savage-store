@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="robots" content="noindex, nofollow">
+  <title>THE SAVAGE — Admin</title>
+  <link rel="icon" type="image/png" href="The-s%20img.PNG">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Vérification de session -->
+  <div id="admin-loading" class="admin-wrap" style="text-align:center;padding-top:96px;">
+    <img src="The-s%20img.PNG" alt="SAVAGE" class="brand-logo" style="margin:0 auto 16px;height:62px;" onerror="this.classList.add('hidden');">
+    <p class="muted small">Vérification de l’accès administrateur...</p>
+  </div>
+
+  <!-- Connexion Admin -->
+  <main id="admin-login-view" class="admin-wrap hidden">
+    <div class="login-box">
+      <div style="text-align:center;margin-bottom:24px;">
+        <img
+          src="The-s%20img.PNG"
+          alt="SAVAGE"
+          class="brand-logo"
+          style="margin:0 auto 10px;height:64px;"
+          onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+        >
+        <div class="brand-logo-fallback hidden" style="font-size:2rem;">SAVAGE</div>
+        <div class="brand-sub">Espace Administrateur</div>
+      </div>
+
+      <form id="admin-login-form" class="form-grid">
+        <div class="field">
+          <label for="adm-email">Email administrateur</label>
+          <input type="email" id="adm-email" required autocomplete="email" placeholder="ton-email@exemple.com">
+        </div>
+        <div class="field">
+          <label for="adm-password">Mot de passe</label>
+          <input type="password" id="adm-password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <div id="admin-login-msg" class="msg hidden"></div>
+        <button type="submit" class="btn btn-light btn-full" id="btn-admin-login">Se connecter</button>
+      </form>
+
+      <div style="text-align:center;margin-top:18px;">
+        <a href="index.html" class="small muted" style="text-decoration:underline;">&larr; Retour à la boutique</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Accès refusé (connecté mais pas admin) -->
+  <main id="admin-denied-view" class="admin-wrap hidden">
+    <div class="login-box" style="text-align:center;">
+      <h1 style="font-family:var(--serif);margin:0 0 10px;font-size:1.9rem;">Accès refusé</h1>
+      <p class="muted small" style="margin:0 0 18px;">
+        Le compte <strong id="denied-email" class="silver">—</strong> n’a pas les droits administrateur pour gérer THE SAVAGE.
+      </p>
+      <div class="form-grid">
+        <button type="button" class="btn btn-light btn-full" id="btn-denied-logout">Se déconnecter</button>
+        <a href="index.html" class="btn btn-outline btn-full">Retour à la boutique</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tableau de bord Admin -->
+  <div id="admin-dashboard" class="admin-wrap hidden">
+    <header class="admin-top">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img
+          src="The-s%20img.PNG"
+          alt="SAVAGE"
+          style="height:44px;width:auto;object-fit:contain;"
+          onerror="this.classList.add('hidden');"
+        >
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">THE SAVAGE • Admin</div>
+          <div class="small muted" id="admin-user-email">—</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="index.html" class="btn btn-outline btn-sm">Voir la boutique</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-admin-refresh">Actualiser</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout">Déconnexion</button>
+      </div>
+    </header>
+
+    <!-- Statistiques -->
+    <section class="admin-stats" aria-label="Statistiques">
+      <div class="stat-card">
+        <span>Produits publiés</span>
+        <strong class="mono" id="stat-published">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total produits</span>
+        <strong class="mono" id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Commandes en attente</span>
+        <strong class="mono" id="stat-pending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Ventes confirmées</span>
+        <strong class="mono" id="stat-revenue">0 DZD</strong>
+      </div>
+    </section>
+
+    <!-- Onglets -->
+    <nav class="tabs" role="tablist" aria-label="Navigation admin">
+      <button type="button" class="tab-btn active" id="tab-admin-products" role="tab" aria-selected="true">Produits</button>
+      <button type="button" class="tab-btn" id="tab-admin-orders" role="tab" aria-selected="false">Commandes</button>
+    </nav>
+
+    <!-- Panneau Produits -->
+    <section id="panel-products">
+      <div class="admin-card" id="product-form-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+          <h2 id="prod-form-title" style="margin:0;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;">Ajouter un produit</h2>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btn-cancel-edit">Annuler la modification</button>
+        </div>
+
+        <form id="product-form" class="form-grid">
+          <input type="hidden" id="prod-id" value="">
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="prod-name">Nom du produit *</label>
+              <input type="text" id="prod-name" required placeholder="Ex. Origin T-Shirt Noir">
+            </div>
+            <div class="field">
+              <label for="prod-category">Catégorie</label>
+              <input type="text" id="prod-category" list="cat-suggestions" placeholder="Ex. T-Shirt, Sweat, Pant">
+              <datalist id="cat-suggestions">
+                <option value="T-Shirt"></option>
+                <option value="Sweat"></option>
+                <option value="Hoodie"></option>
+                <option value="Pant"></option>
+                <option value="Ensemble"></option>
+                <option value="Accessoire"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="prod-price">Prix actuel (DZD) *</label>
+              <input type="number" id="prod-price" required min="0" step="1" inputmode="numeric" placeholder="4500">
+            </div>
+            <div class="field">
+              <label for="prod-old-price">Ancien prix barré (DZD)</label>
+              <input type="number" id="prod-old-price" min="0" step="1" inputmode="numeric" placeholder="Optionnel">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="prod-stock">Stock disponible</label>
+              <input type="number" id="prod-stock" min="0" step="1" inputmode="numeric" placeholder="Laisser vide = illimité">
+            </div>
+            <div class="field">
+              <label for="prod-colors">Couleurs (séparées par des virgules)</label>
+              <input type="text" id="prod-colors" placeholder="Noir, Gris, Crème">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prod-sizes">Tailles disponibles</label>
+            <div class="option-row" id="size-quick-row" style="justify-content:flex-start;margin-bottom:6px;">
+              <button type="button" class="option-btn" data-quick-size="XS">XS</button>
+              <button type="button" class="option-btn" data-quick-size="S">S</button>
+              <button type="button" class="option-btn" data-quick-size="M">M</button>
+              <button type="button" class="option-btn" data-quick-size="L">L</button>
+              <button type="button" class="option-btn" data-quick-size="XL">XL</button>
+              <button type="button" class="option-btn" data-quick-size="XXL">XXL</button>
+            </div>
+            <input type="text" id="prod-sizes" placeholder="S, M, L, XL, XXL">
+          </div>
+
+          <div class="field">
+            <label for="prod-description">Description</label>
+            <textarea id="prod-description" placeholder="Coupe oversize, coton épais, broderie..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Photos du produit (PNG sans fond recommandé pour le portant 3D)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input
+                type="file"
+                id="prod-images-input"
+                accept="image/*"
+                multiple
+                style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;"
+              >
+              <label for="prod-images-input" class="btn btn-outline btn-sm" id="btn-pick-images" style="cursor:pointer;">
+                + Importer des photos
+              </label>
+              <span class="small muted" id="upload-status">La 1re photo s’affiche sur le portant.</span>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input type="url" id="prod-image-url" placeholder="Ou coller un lien d’image https://..." style="flex:1;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-add-img-url">Ajouter</button>
+            </div>
+
+            <div class="img-preview-list" id="prod-images-preview"></div>
+          </div>
+
+          <label class="check-inline" style="margin-top:4px;cursor:pointer;">
+            <input type="checkbox" id="prod-published" checked>
+            <span>Publier immédiatement sur la boutique</span>
+          </label>
+
+          <div id="prod-form-msg" class="msg hidden"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="submit" class="btn btn-light" id="btn-save-product">Enregistrer le produit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;">Catalogue</h2>
+          <span class="badge" id="admin-products-count">0 produit</span>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted small hidden" id="admin-products-empty" style="text-align:center;padding:24px 8px;margin:0;">
+          Aucun produit enregistré pour le moment. Utilise le formulaire juste au-dessus pour ajouter ta première pièce.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panneau Commandes -->
+    <section id="panel-orders" class="hidden">
+      <div class="admin-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+          <h2 style="margin:0;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;">Commandes reçues</h2>
+          <div class="filters" id="order-filters" style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="chip active" data-ord-status="ALL">Toutes</button>
+            <button type="button" class="chip" data-ord-status="pending">En attente</button>
+            <button type="button" class="chip" data-ord-status="confirmed">Confirmées</button>
+            <button type="button" class="chip" data-ord-status="shipped">Expédiées</button>
+            <button type="button" class="chip" data-ord-status="delivered">Livrées</button>
+            <button type="button" class="chip" data-ord-status="cancelled">Annulées</button>
+          </div>
+        </div>
+
+        <div id="admin-orders-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Notification flottante -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
