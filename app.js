@@ -515,13 +515,15 @@
   }
 
   /* 3D Interactive Rack */
+ /* Product Grid — THE SAVAGE ORIGIN */
   function buildRack() {
     const list = state.products;
     el.rackTrack.innerHTML = '';
 
     if (!list.length) {
       el.rackEmpty.classList.remove('hidden');
-      el.rackEmptyText.textContent = 'Aucun article publié pour le moment. Ajoute tes pièces depuis l’espace Admin.';
+      el.rackEmptyText.textContent =
+        'Aucun article publié pour le moment. Ajoute tes pièces depuis l’espace Admin.';
       el.rackControls.classList.add('hidden');
       el.mobileName.textContent = '—';
       el.mobilePrice.textContent = '—';
@@ -531,47 +533,38 @@
     }
 
     el.rackEmpty.classList.add('hidden');
-    el.rackControls.classList.remove('hidden');
-    el.btnAvailability.disabled = false;
+    el.rackControls.classList.add('hidden');
+    el.btnAvailability.disabled = true;
 
     const frag = document.createDocumentFragment();
+
     list.forEach(function (product, idx) {
-      const slot = document.createElement('button');
-      slot.type = 'button';
-      slot.className = 'hanger-slot';
-      slot.dataset.index = String(idx);
-      slot.setAttribute('aria-label', product.name + ' - ' + formatDzd(product.price));
+      const card = document.createElement('article');
+      card.className = 'product-card';
 
-      slot.innerHTML =
-        '<span class="hanger-hook">' + HOOK_SVG + '</span>' +
-        '<span class="hanger-body">' +
-          '<img class="hanger-img" src="' + esc(safeUrl(product.images[0])) + '" alt="' + esc(product.name) + '" loading="eager" draggable="false">' +
-        '</span>' +
-        '<span class="hanger-caption">' +
-          '<span class="hanger-name">' + esc(product.name) + '</span>' +
-          '<span class="hanger-price mono">' + (product.stock === 0 ? 'Épuisé' : formatDzd(product.price)) + '</span>' +
-        '</span>';
+      card.innerHTML =
+        '<div class="product-card-image">' +
+          '<img src="' + esc(safeUrl(product.images[0])) + '" ' +
+          'alt="' + esc(product.name) + '" loading="lazy" draggable="false">' +
+          (product.stock === 0
+            ? '<span class="product-stock-badge">ÉPUISÉ</span>'
+            : '') +
+        '</div>' +
+        '<div class="product-card-info">' +
+          '<h3 class="product-card-name">' + esc(product.name) + '</h3>' +
+          '<p class="product-card-price">' +
+            (product.stock === 0 ? 'Épuisé' : formatDzd(product.price)) +
+          '</p>' +
+          '<button type="button" class="product-card-button" data-product-index="' +
+            idx + '"' + (product.stock === 0 ? ' disabled' : '') + '>' +
+            'Voir le produit' +
+          '</button>' +
+        '</div>';
 
-      slot.addEventListener('pointerenter', function (ev) {
-        if (ev.pointerType === 'mouse' && !state.lbOpen) {
-          setRackIndex(idx);
-        }
-      });
-
-      slot.addEventListener('click', function () {
-        if (isMobileView() && idx !== state.rackIndex) {
-          setRackIndex(idx);
-          return;
-        }
-        setRackIndex(idx);
-        openLightbox(idx);
-      });
-
-      frag.appendChild(slot);
+      frag.appendChild(card);
     });
 
     el.rackTrack.appendChild(frag);
-    layoutRack();
   }
 
   function setRackIndex(idx) {
